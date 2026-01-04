@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Link - Connect to Opportunities</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.slideshow-container {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  overflow: hidden;
+}
+
+.slide-img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.slide-img.active {
+  opacity: 1;
+}
+</style>
+
+</head>
+<body>
+
+    <header>
+        <div class="logo">Future<span>Link</span></div>
+      
+        
+        <div class="menu-icon" id="menuBtn">
+          ☰
+        </div>
+      
+        <nav id="mobileNav">
+          <a href="index.html">Home</a>
+          <a href="jobs.html">Jobs</a>
+          <a href="" class="btn">Login</a>
+        </nav>
+      </header>
+
+
+<div class="slideshow-container">
+  <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=1200&q=80" class="slide-img active">
+  <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=1200&q=80" class="slide-img">
+  <img src="https://images.unsplash.com/photo-1526318472351-c75fcf070a0f?w=1200&q=80" class="slide-img">
+  <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&q=80" class="slide-img">
+</div>
+
+<section class="hero">
+  <h1>Building the Bridge to Your Future Career</h1>
+  <p>Connecting students, graduates & employers on a professional platform.</p>
+  <a href="jobs.html" class="btn-primary">Find Internships & Jobs</a>
+</section>
+
+<footer>
+  <p>&copy; 2025 FutureLink. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+let slides = document.querySelectorAll(".slide-img");
+let index = 0;
+
+function changeSlide() {
+  slides[index].classList.remove("active");
+  index = (index + 1) % slides.length;
+  slides[index].classList.add("active");
+}
+
+   const menuBtn = document.getElementById("menuBtn");
+   const mobileNav = document.getElementById("mobileNav");
+
+   menuBtn.addEventListener("click", () => {
+      mobileNav.classList.toggle("show");
+   });
+
+
+
+setInterval(changeSlide, 3000); 
+</script>
+
+</body>
+</html>
